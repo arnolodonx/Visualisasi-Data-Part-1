@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dashboard Visualisasi Data Potensi Destinasi Wisata Bandar Lampung & Pesawaran, Provinsi Lampung untuk Mendukung Peningkatan Kunjungan Wisatawan">
+    <meta name="keywords" content="wisata bandar lampung, visualisasi data, dashboard pariwisata, lampung, pantai mutun, bumi kedaton, pesawaran">
+    <title>Dashboard Wisata Bandar Lampung — Visualisasi Data Destinasi Wisata</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,200..800;1,200..800&display=swap" rel="stylesheet">
+    
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- AOS CSS -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ===== LOADER ===== -->
+    <div id="loader" class="loader-overlay">
+        <div class="loader-content">
+            <div class="loader-logo">🌴</div>
+            <div class="loader-text">Dashboard Wisata Bandar Lampung</div>
+            <div class="loader-bar"><div class="loader-progress"></div></div>
+        </div>
+    </div>
+
+    <!-- ===== NAVBAR ===== -->
+    <nav class="navbar" id="navbar">
+        <div class="navbar-brand">
+            <span class="brand-icon">🌴</span>
+            <div class="brand-text">
+                <span class="brand-title">WISATA LAMPUNG</span>
+                <span class="brand-subtitle">Bandar Lampung & Pesawaran</span>
+            </div>
+        </div>
+
+        <div class="navbar-nav">
+            <a href="#overview" class="nav-link active" data-section="overview">
+                <i class="fas fa-chart-pie"></i> Overview
+            </a>
+            <a href="#trends" class="nav-link" data-section="trends">
+                <i class="fas fa-chart-line"></i> Tren
+            </a>
+            <a href="#potential" class="nav-link" data-section="potential">
+                <i class="fas fa-star"></i> Potensi
+            </a>
+            <a href="#map" class="nav-link" data-section="map">
+                <i class="fas fa-map-marked-alt"></i> Peta
+            </a>
+            <a href="#data-table" class="nav-link" data-section="data-table">
+                <i class="fas fa-table"></i> Data
+            </a>
+        </div>
+
+        <div class="navbar-actions">
+            <div class="year-filter">
+                <select id="yearFilter" class="filter-select">
+                    <option value="all">Semua Tahun</option>
+                    <option value="2021">2021</option>
+                    <option value="2022">2022</option>
+                    <option value="2023">2023</option>
+                    <option value="2024">2024</option>
+                </select>
+            </div>
+            <button class="theme-toggle" id="themeToggle" title="Toggle Theme">
+                <i class="fas fa-moon" id="themeIcon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ===== HERO SECTION ===== -->
+    <section class="hero" id="hero">
+        <div class="hero-bg">
+            <div class="hero-particles" id="particles"></div>
+            <div class="hero-gradient"></div>
+        </div>
+        <div class="hero-content" data-aos="fade-up">
+            <div class="hero-badge">
+                <span class="badge-dot"></span>
+                Tugas Akhir — Sistem Informasi Pariwisata Lampung
+            </div>
+            <h1 class="hero-title">
+                Visualisasi Data<br>
+                <span class="gradient-text">Wisata Bandar Lampung</span>
+            </h1>
+            <p class="hero-desc">
+                Dashboard interaktif berbasis data destinasi wisata nyata di Bandar Lampung & Pesawaran,
+                Provinsi Lampung — untuk mendukung peningkatan kunjungan wisatawan secara komprehensif.
+            </p>
+            <div class="hero-stats">
+                <div class="stat-badge">
+                    <span class="stat-num" data-count="24">0</span>
+                    <span class="stat-lbl">Destinasi Wisata</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-badge">
+                    <span class="stat-num" data-count="1784950">0</span>
+                    <span class="stat-lbl">Total Kunjungan</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-badge">
+                    <span class="stat-num" data-count="2">0</span>
+                    <span class="stat-lbl">Kab/Kota</span>
+                </div>
+            </div>
+            <div class="hero-cta">
+                <a href="#overview" class="btn-primary">
+                    <i class="fas fa-chart-bar"></i> Lihat Dashboard
+                </a>
+                <a href="#map" class="btn-outline">
+                    <i class="fas fa-map"></i> Jelajahi Peta
+                </a>
+            </div>
+        </div>
+        <div class="hero-visual" data-aos="fade-left" data-aos-delay="200">
+            <div class="hero-card-float card-1">
+                <i class="fas fa-water"></i>
+                <span>Wisata Bahari</span>
+            </div>
+            <div class="hero-card-float card-2">
+                <i class="fas fa-users"></i>
+                <span>+17% Wisatawan</span>
+            </div>
+            <div class="hero-card-float card-3">
+                <i class="fas fa-star"></i>
+                <span>Rating 4.5</span>
+            </div>
+            <div class="hero-donut">
+                <canvas id="heroDonut" width="220" height="220"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MAIN DASHBOARD ===== -->
+    <main class="dashboard-main" id="overview">
+
+        <!-- KPI CARDS -->
+        <section class="section-kpi" data-aos="fade-up">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">📊 Ringkasan Utama</h2>
+                    <p class="section-sub">Indikator kinerja kunci pariwisata Bandar Lampung & Pesawaran</p>
+                </div>
+                <div class="last-updated">
+                    <i class="fas fa-clock"></i> Update: 2024
+                </div>
+            </div>
+            <div class="kpi-grid">
+                <div class="kpi-card kpi-emerald" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="kpi-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <div class="kpi-body">
+                        <div class="kpi-value" data-count="24">0</div>
+                        <div class="kpi-label">Total Destinasi Wisata</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-arrow-up"></i> +5 dari 2023
+                        </div>
+                    </div>
+                    <div class="kpi-sparkline">
+                        <canvas id="spark1" width="80" height="40"></canvas>
+                    </div>
+                </div>
+
+                <div class="kpi-card kpi-amber" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="kpi-icon"><i class="fas fa-users"></i></div>
+                    <div class="kpi-body">
+                        <div class="kpi-value" data-count="1784950" data-prefix="">0</div>
+                        <div class="kpi-label">Total Kunjungan Wisatawan</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-arrow-up"></i> +17.2% YoY
+                        </div>
+                    </div>
+                    <div class="kpi-sparkline">
+                        <canvas id="spark2" width="80" height="40"></canvas>
+                    </div>
+                </div>
+
+                <div class="kpi-card kpi-purple" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="kpi-icon"><i class="fas fa-star"></i></div>
+                    <div class="kpi-body">
+                        <div class="kpi-value" data-count="4.4" data-float="true">0</div>
+                        <div class="kpi-label">Rata-rata Rating Destinasi</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-arrow-up"></i> +0.2 poin
+                        </div>
+                    </div>
+                    <div class="kpi-sparkline">
+                        <canvas id="spark3" width="80" height="40"></canvas>
+                    </div>
+                </div>
+
+                <div class="kpi-card kpi-rose" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="kpi-icon"><i class="fas fa-coins"></i></div>
+                    <div class="kpi-body">
+                        <div class="kpi-value" data-count="24.75" data-suffix="M" data-float="true">0</div>
+                        <div class="kpi-label">Pendapatan Wisata (Juta)</div>
+                        <div class="kpi-change positive">
+                            <i class="fas fa-arrow-up"></i> +19.8% YoY
+                        </div>
+                    </div>
+                    <div class="kpi-sparkline">
+                        <canvas id="spark4" width="80" height="40"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHART ROW 1 -->
+        <section class="chart-section" id="trends">
+            <div class="chart-row" data-aos="fade-up">
+
+                <!-- Bar Chart - Kunjungan per Desa -->
+                <div class="chart-card chart-large">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title"><i class="fas fa-chart-bar"></i> Jumlah Kunjungan per Destinasi Wisata</h3>
+                            <p class="chart-sub">Perbandingan kunjungan wisatawan di Bandar Lampung & Pesawaran tahun 2024</p>
+                        </div>
+                        <div class="chart-actions">
+                            <button class="chart-btn active" data-chart="bar1" data-type="bar">Bar</button>
+                            <button class="chart-btn" data-chart="bar1" data-type="horizontalBar">H-Bar</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="barChart1"></canvas>
+                    </div>
+                </div>
+
+                <!-- Doughnut Chart - Distribusi Wisata -->
+                <div class="chart-card chart-small">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title"><i class="fas fa-chart-pie"></i> Kategori Daya Tarik Wisata</h3>
+                            <p class="chart-sub">Distribusi jenis wisata</p>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="doughnutChart1"></canvas>
+                    </div>
+                    <div class="legend-custom" id="doughnutLegend"></div>
+                </div>
+
+            </div>
+
+            <!-- Line Chart - Tren Kunjungan -->
+            <div class="chart-row single" data-aos="fade-up" data-aos-delay="100">
+                <div class="chart-card chart-full">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title"><i class="fas fa-chart-line"></i> Tren Kunjungan Wisatawan (2020–2024)</h3>
+                            <p class="chart-sub">Perkembangan jumlah wisatawan 4 destinasi unggulan Bandar Lampung & Pesawaran</p>
+                        </div>
+                        <div class="chart-actions">
+                            <button class="chart-btn active btn-line" data-view="yearly">Tahunan</button>
+                            <button class="chart-btn btn-line" data-view="monthly">Bulanan 2024</button>
+                        </div>
+                    </div>
+                    <div class="chart-wrap chart-tall">
+                        <canvas id="lineChart1"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CHART ROW 2 - Potential Analysis -->
+        <section class="chart-section" id="potential">
+            <div class="section-header" data-aos="fade-up">
+                <div>
+                    <h2 class="section-title">🌟 Analisis Potensi Destinasi</h2>
+                    <p class="section-sub">Evaluasi multidimensi potensi wisata di Bandar Lampung & Pesawaran</p>
+                </div>
+            </div>
+
+            <div class="chart-row" data-aos="fade-up">
+
+                <!-- Radar Chart -->
+                <div class="chart-card chart-medium">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title"><i class="fas fa-project-diagram"></i> Radar Potensi 5 Dimensi</h3>
+                            <p class="chart-sub">Skor potensi destinasi unggulan Lampung</p>
+                        </div>
+                        <select class="filter-select sm" id="radarSelect">
+                            <option value="0">Pantai Mutun</option>
+                            <option value="1">Bumi Kedaton</option>
+                            <option value="2">Pantai Panjang</option>
+                            <option value="3">Gunung Betung</option>
+                            <option value="4">Pulau Pasaran</option>
+                        </select>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="radarChart1"></canvas>
+                    </div>
+                </div>
+
+                <!-- Bubble Chart -->
+                <div class="chart-card chart-medium">
+                    <div class="chart-header">
+                        <div>
+                            <h3 class="chart-title"><i class="fas fa-circle-nodes"></i> Kunjungan vs Pendapatan vs Rating</h3>
+                            <p class="chart-sub">Analisis korelasi 3 variabel</p>
+                        </div>
+                    </div>
+                    <div class="chart-wrap">
+                        <canvas id="bubbleChart1"></canvas>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Ranking Table Cards -->
+            <div class="ranking-section" data-aos="fade-up">
+                <h3 class="section-title sm">🏆 Peringkat Destinasi Wisata Bandar Lampung Berdasarkan Potensi</h3>
+                <div class="ranking-grid" id="rankingGrid"></div>
+            </div>
+        </section>
+
+        <!-- MAP SECTION -->
+        <section class="chart-section" id="map" data-aos="fade-up">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">🗺️ Peta Sebaran Destinasi Wisata Lampung</h2>
+                    <p class="section-sub">Distribusi geografis destinasi wisata di Bandar Lampung & Pesawaran</p>
+                </div>
+                <div class="map-legend-info">
+                    <span class="legend-dot green"></span> Tinggi
+                    <span class="legend-dot amber"></span> Sedang
+                    <span class="legend-dot red"></span> Rendah
+                </div>
+            </div>
+            <div class="map-container">
+                <div id="wisataMap"></div>
+                <div class="map-sidebar">
+                    <h4 class="sidebar-title">Detail Desa</h4>
+                    <div id="mapSidebarContent">
+                        <div class="sidebar-placeholder">
+                            <i class="fas fa-map-pin"></i>
+                            <p>Klik marker pada peta untuk melihat detail desa wisata</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DATA TABLE -->
+        <section class="chart-section" id="data-table" data-aos="fade-up">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">📋 Data Lengkap Destinasi Wisata</h2>
+                    <p class="section-sub">Tabel komprehensif seluruh destinasi wisata Bandar Lampung & Pesawaran</p>
+                </div>
+                <div class="table-actions">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" id="tableSearch" placeholder="Cari desa wisata..." class="search-input">
+                    </div>
+                    <button class="btn-export" id="exportBtn">
+                        <i class="fas fa-download"></i> Export CSV
+                    </button>
+                </div>
+            </div>
+            <div class="table-container">
+                <table class="data-table" id="dataTable">
+                    <thead>
+                        <tr>
+                            <th data-sort="no">No <i class="fas fa-sort"></i></th>
+                            <th data-sort="nama">Nama Destinasi <i class="fas fa-sort"></i></th>
+                            <th data-sort="kabupaten">Kab/Kota <i class="fas fa-sort"></i></th>
+                            <th data-sort="kategori">Kategori <i class="fas fa-sort"></i></th>
+                            <th data-sort="kunjungan">Kunjungan 2024 <i class="fas fa-sort"></i></th>
+                            <th data-sort="rating">Rating <i class="fas fa-sort"></i></th>
+                            <th data-sort="pendapatan">Pendapatan (Juta) <i class="fas fa-sort"></i></th>
+                            <th data-sort="status">Status <i class="fas fa-sort"></i></th>
+                        </tr>
+                    </thead>
+                    <tbody id="tableBody"></tbody>
+                </table>
+                <div class="table-pagination" id="tablePagination"></div>
+            </div>
+        </section>
+
+        <!-- REKOMENDASI -->
+        <section class="reco-section" data-aos="fade-up">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">💡 Rekomendasi Pengembangan</h2>
+                    <p class="section-sub">Saran berbasis analisis data untuk peningkatan wisata Bandar Lampung & Pesawaran</p>
+                </div>
+            </div>
+            <div class="reco-grid">
+                <div class="reco-card reco-green" data-aos="zoom-in" data-aos-delay="0">
+                    <div class="reco-icon"><i class="fas fa-road"></i></div>
+                    <h4>Perbaikan Aksesibilitas Pantai</h4>
+                    <p>6 destinasi pantai di Pesawaran memerlukan peningkatan infrastruktur jalan untuk mendorong kunjungan hingga 40%, terutama di musim liburan.</p>
+                    <div class="reco-tag">Prioritas Tinggi</div>
+                </div>
+                <div class="reco-card reco-blue" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="reco-icon"><i class="fas fa-bullhorn"></i></div>
+                    <h4>Pemasaran Digital Wisata Lampung</h4>
+                    <p>Optimasi promosi media sosial dan platform wisata nasional untuk destinasi baru seperti Kampung Tenun Tapis dan Dermaga Ketapang.</p>
+                    <div class="reco-tag">Prioritas Tinggi</div>
+                </div>
+                <div class="reco-card reco-amber" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="reco-icon"><i class="fas fa-ship"></i></div>
+                    <h4>Pengembangan Wisata Bahari</h4>
+                    <p>Integrasi paket wisata bahari antara Pantai Mutun, Pulau Tangkil, dan Pantai Klara untuk meningkatkan lama tinggal wisatawan di Lampung.</p>
+                    <div class="reco-tag">Prioritas Tinggi</div>
+                </div>
+                <div class="reco-card reco-purple" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="reco-icon"><i class="fas fa-palette"></i></div>
+                    <h4>Pelestarian Budaya Lampung</h4>
+                    <p>Dukungan program Festival Tapis Lampung dan penguatan Kampung Tenun sebagai daya tarik wisata budaya lokal yang unik.</p>
+                    <div class="reco-tag">Prioritas Sedang</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-brand">
+                <span class="footer-logo">🌴 WISATA LAMPUNG</span>
+                <p>Dashboard Visualisasi Data Destinasi Wisata<br>Bandar Lampung & Pesawaran, Provinsi Lampung</p>
+            </div>
+            <div class="footer-info">
+                <p><strong>Tugas Akhir</strong> — Program Studi Sistem Informasi</p>
+                <p>Data bersumber dari Dinas Pariwisata Provinsi Lampung</p>
+                <p>Periode data: 2020 – 2024</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>© 2024 Dashboard Wisata Bandar Lampung. Dibuat untuk keperluan akademik.</p>
+        </div>
+    </footer>
+
+    <!-- Back to Top -->
+    <button class="back-to-top" id="backToTop" title="Ke Atas">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
